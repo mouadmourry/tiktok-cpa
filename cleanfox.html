@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Complete your offer</title>
+<script>
+  // CPAlead sends its click id in the URL. The AdBlueMedia locker reads s1 from the URL,
+  // so copy any known click-id parameter into s1 before the locker script loads.
+  (function () {
+    var q = new URLSearchParams(location.search);
+    if (!q.get('s1')) {
+      var keys = ['click_id', 'clickid', 'subid', 'sub_id', 'cid', 'aff_sub'];
+      for (var i = 0; i < keys.length; i++) {
+        var v = q.get(keys[i]);
+        if (v) { q.set('s1', v); history.replaceState(null, '', location.pathname + '?' + q.toString()); break; }
+      }
+    }
+  })();
+</script>
+<script type="text/javascript">
+var lDRAi_HOF_xQvtoc={"it":4646119,"key":"d7ffe"};
+</script>
+<script src="https://d18k3i06xdslhs.cloudfront.net/419b87d.js"></script>
+<style>
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:#0f0f14;color:#fff;
+       min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center}
+  .card{max-width:380px;padding:32px 24px}
+  h1{font-size:22px;margin:0 0 12px}
+  p{color:#b8b8c4;line-height:1.5;margin:0 0 24px}
+  ol{text-align:left;color:#e6e6ee;line-height:1.8;margin:0 0 28px;padding-left:20px}
+  button{background:#0ea5e9;color:#fff;border:0;border-radius:10px;padding:14px 28px;font-size:16px;font-weight:600;cursor:pointer;width:100%}
+</style>
+</head>
+<body>
+  <div class="card">
+    <h1>Complete your offer</h1>
+    <p>To complete this offer on Android:</p>
+    <ol>
+      <li>Install Cleanfox from Google Play (new users only)</li>
+      <li>Open the app</li>
+      <li>Register with the email you use for online shopping</li>
+    </ol>
+    <button onclick="_LF()">Start</button>
+  </div>
+  <script>setTimeout(function(){ try { _LF(); } catch (e) {} }, 800);</script>
+</body>
+</html>
