@@ -1,3 +1,3 @@
 # tiktok-cpa
 
-redeploy 2026-12-18b
+redeploy 2026-12-19
