@@ -12,27 +12,36 @@ NTFY = os.environ.get("NTFY_URL", "https://ntfy.sh")
 STATE = os.environ.get("STATE_FILE", "state/state.json")
 RETRY_WAIT = float(os.environ.get("RETRY_WAIT", "20"))
 USER_ID = "491700"
-US_IP = "8.8.8.8"  # the feed uses it only to pick the country
+# One public IP per country: the feed uses it only to pick the country.
+IPS = {"US": "8.8.8.8", "GB": "212.58.244.70", "FR": "80.67.169.12",
+       "AT": "195.3.96.67", "IE": "134.226.1.1"}
 UA = {
     "ios": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1",
     "android": "Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Mobile Safari/537.36",
 }
-# (name in the feed, device). The feed holds only the top 10 offers per device.
-WATCH = [("Swagbucks iOS CPE", "ios"), ("Cleanfox Android CPR", "android")]
+# (label, offer id, device, country). The feed holds only the top 10 offers per device and country.
+WATCH = [
+    ("Swagbucks iOS US", "f0J6oZS9JFyjyCk", "ios", "US"),
+    ("Cleanfox Android US", "f0J6oZOsla5Q0Nq", "android", "US"),
+    ("Cleanfox Android GB", "f0J864UM7xpwEfZ", "android", "GB"),
+    ("Cleanfox Android FR", "f0J863STMunKluF", "android", "FR"),
+    ("Cleanfox Android AT", "f0J866VU13QgUrS", "android", "AT"),
+    ("Cleanfox Android IE", "f0J866ViVsL3bYg", "android", "IE"),
+]
 FAILS_BEFORE_ALERT = 8
 
 
-def feed(device, key):
+def feed(device, country, key):
     query = urllib.parse.urlencode(
-        {"user_id": USER_ID, "api_key": key, "ip": US_IP, "user_agent": UA[device]})
+        {"user_id": USER_ID, "api_key": key, "ip": IPS[country], "user_agent": UA[device]})
     req = urllib.request.Request(FEED + "?" + query, headers={"User-Agent": UA[device]})
     with urllib.request.urlopen(req, timeout=30) as res:
         text = res.read().decode("utf-8").strip()
     text = re.sub(r"^[\w$.?]*\((.*)\);?$", r"\1", text, flags=re.S)
-    names = [str(o.get("name", "")).strip().lower() for o in json.loads(text)]
-    if not names:
+    ids = [str(o.get("id", "")) for o in json.loads(text)]
+    if not ids:
         raise ValueError("empty feed")
-    return names
+    return ids
 
 
 def notify(topic, title, message, tag, priority=3):
@@ -53,19 +62,20 @@ def main():
             state = json.load(f)
     except (OSError, ValueError):
         state = {}
-    offers, first_run = state.setdefault("offers", {}), not state.get("offers")
+    offers = state.setdefault("offers", {})
+    new_watch = any(w[0] not in offers for w in WATCH)
 
     try:
-        feeds = {d: feed(d, key) for d in {d for _, d in WATCH}}
+        feeds = {(d, c): feed(d, c, key) for d, c in {(d, c) for _, _, d, c in WATCH}}
         # An offer that is missing is checked twice more before it counts as closed.
         for _ in range(2):
-            missing = {d for n, d in WATCH
-                       if n.lower() not in feeds[d] and offers.get(n) != "closed"}
+            missing = {(d, c) for n, i, d, c in WATCH
+                       if i not in feeds[d, c] and offers.get(n) != "closed"}
             if not missing:
                 break
             time.sleep(RETRY_WAIT)
-            for d in missing:
-                feeds[d] = feeds[d] + feed(d, key)
+            for d, c in missing:
+                feeds[d, c] = feeds[d, c] + feed(d, c, key)
     except Exception as err:  # never print the URL: it holds the key
         state["fails"] = state.get("fails", 0) + 1
         print("Feed error:", type(err).__name__, "in a row:", state["fails"])
@@ -76,20 +86,20 @@ def main():
     state["fails"] = 0
 
     lines = []
-    for name, device in WATCH:
-        now = "open" if name.lower() in feeds[device] else "closed"
+    for name, offer_id, device, country in WATCH:
+        now = "open" if offer_id in feeds[device, country] else "closed"
         before = offers.get(name)
         print(name, before, "->", now)
         lines.append(("✅ مفتوح: " if now == "open" else "⛔ مسدود: ") + name)
-        if not first_run and before != now:
+        if before is not None and before != now:
             if now == "closed":
                 notify(topic, name + " تسد",
-                       "ما بقاش باين فالعروض ديال أمريكا. تأكد من AdBlue وحبس الكومپاني فـCPAlead إلى طول.",
+                       "ما بقاش باين فالعروض ديال " + country + ". تأكد من AdBlue وحيد هاد الدولة من CPAlead إلى طول.",
                        "no_entry", 4)
             else:
                 notify(topic, name + " رجع", "العرض تفتح من جديد.", "white_check_mark")
         offers[name] = now
-    if first_run:
+    if new_watch:
         notify(topic, "المراقبة خدامة", "\n".join(lines), "eyes")
     save(state)
     return 0
