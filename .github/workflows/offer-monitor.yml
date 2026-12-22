@@ -1,0 +1,29 @@
+name: Offer monitor
+on:
+  schedule:
+    - cron: "7,22,37,52 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: offer-monitor
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache/restore@v4
+        with:
+          path: state
+          key: offer-state-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: offer-state-
+      - run: python3 monitor/check_offers.py
+        env:
+          ADBLUE_API_KEY: ${{ secrets.ADBLUE_API_KEY }}
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+      - uses: actions/cache/save@v4
+        if: hashFiles('state/state.json') != ''
+        with:
+          path: state
+          key: offer-state-${{ github.run_id }}-${{ github.run_attempt }}
