@@ -20,6 +20,7 @@ UA = {
     "android": "Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Mobile Safari/537.36",
 }
 # (label, offer id, device, country). The feed holds only the top 10 offers per device and country.
+# Cleanfox iOS US and DE are left out: they rank below the top 10, so the feed never lists them.
 WATCH = [
     ("Swagbucks iOS US", "f0J6oZS9JFyjyCk", "ios", "US"),
     ("Cleanfox Android US", "f0J6oZOsla5Q0Nq", "android", "US"),
@@ -27,6 +28,10 @@ WATCH = [
     ("Cleanfox Android FR", "f0J863STMunKluF", "android", "FR"),
     ("Cleanfox Android AT", "f0J866VU13QgUrS", "android", "AT"),
     ("Cleanfox Android IE", "f0J866ViVsL3bYg", "android", "IE"),
+    ("Cleanfox iOS GB", "f0J864UFZg8wLDs", "ios", "GB"),
+    ("Cleanfox iOS AT", "f0J866VOQUIm9VJ", "ios", "AT"),
+    ("Cleanfox iOS IE", "f0J866VZi396Rgb", "ios", "IE"),
+    ("Cleanfox iOS FR", "f0J863SNEzfzPV4", "ios", "FR"),
 ]
 FAILS_BEFORE_ALERT = 8
 
