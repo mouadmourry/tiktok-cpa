@@ -1,4 +1,4 @@
-"""Sends a phone alert (ntfy) when a watched offer closes or reopens."""
+"""Sends a phone alert (ntfy) when a watched offer closes, reopens or changes its payout."""
 import json
 import os
 import re
@@ -43,10 +43,23 @@ def feed(device, country, key):
     with urllib.request.urlopen(req, timeout=30) as res:
         text = res.read().decode("utf-8").strip()
     text = re.sub(r"^[\w$.?]*\((.*)\);?$", r"\1", text, flags=re.S)
-    ids = [str(o.get("id", "")) for o in json.loads(text)]
-    if not ids:
+    rows = json.loads(text)
+    offers = {str(o.get("id", "")): dollars(o.get("payout")) for o in rows}
+    if not offers:
         raise ValueError("empty feed")
-    return ids
+    # Whole numbers with at least one of 100 or more mean the feed counts in cents.
+    known = [p for p in offers.values() if p is not None]
+    if known and max(known) >= 100 and all(p == int(p) for p in known):
+        offers = {i: None if p is None else p / 100 for i, p in offers.items()}
+    return offers
+
+
+def dollars(raw):
+    """Payout as a dollar amount, or None when it can't be read."""
+    try:
+        return round(float(str(raw).replace("$", "").replace(",", "")), 2)
+    except ValueError:
+        return None
 
 
 def notify(topic, title, message, tag, priority=3):
@@ -68,7 +81,8 @@ def main():
     except (OSError, ValueError):
         state = {}
     offers = state.setdefault("offers", {})
-    new_watch = any(w[0] not in offers for w in WATCH)
+    new_watch = any(w[0] not in offers for w in WATCH) or "payouts" not in state
+    payouts = state.setdefault("payouts", {})
 
     try:
         feeds = {(d, c): feed(d, c, key) for d, c in {(d, c) for _, _, d, c in WATCH}}
@@ -80,7 +94,7 @@ def main():
                 break
             time.sleep(RETRY_WAIT)
             for d, c in missing:
-                feeds[d, c] = feeds[d, c] + feed(d, c, key)
+                feeds[d, c] = {**feeds[d, c], **feed(d, c, key)}
     except Exception as err:  # never print the URL: it holds the key
         state["fails"] = state.get("fails", 0) + 1
         print("Feed error:", type(err).__name__, "in a row:", state["fails"])
@@ -95,7 +109,8 @@ def main():
         now = "open" if offer_id in feeds[device, country] else "closed"
         before = offers.get(name)
         print(name, before, "->", now)
-        lines.append(("✅ مفتوح: " if now == "open" else "⛔ مسدود: ") + name)
+        pay, old = feeds[device, country].get(offer_id), payouts.get(name)
+        lines.append(("✅ " if now == "open" else "⛔ مسدود: ") + name + ("" if pay is None else ": $%.2f" % pay))
         if before is not None and before != now:
             if now == "closed":
                 notify(topic, name + " تسد",
@@ -104,6 +119,13 @@ def main():
             else:
                 notify(topic, name + " رجع", "العرض تفتح من جديد.", "white_check_mark")
         offers[name] = now
+        if pay is not None:
+            if old is not None and abs(pay - old) >= 0.01:  # the public log never shows amounts
+                up = pay > old
+                notify(topic, name + (": الـpayout طلع" if up else ": الـpayout هبط"),
+                       "كان $%.2f ودابا $%.2f. %s" % (old, pay, "مزيان ليك." if up else "شوف الـbid ديالك فـCPAlead."),
+                       "chart_with_upwards_trend" if up else "chart_with_downwards_trend", 3 if up else 4)
+            payouts[name] = pay
     if new_watch:
         notify(topic, "المراقبة خدامة", "\n".join(lines), "eyes")
     save(state)
