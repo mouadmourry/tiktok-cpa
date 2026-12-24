@@ -1,0 +1,10 @@
+{
+  "redirects": [
+    {
+      "source": "/:page(cleanfox|cleanfox-ios|swagbucks|swagbucks-android|scopex).html",
+      "has": [{ "type": "host", "value": "tiktok-cpa.vercel.app" }],
+      "destination": "https://easy-signup.vercel.app/:page.html",
+      "permanent": false
+    }
+  ]
+}
