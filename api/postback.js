@@ -13,7 +13,7 @@ if (process.env.CPALEAD_POSTBACK) OFFERS[process.env.OFFER_ID || 'f0J824FAvxljDj
 
 // Phone notification for every lead (ntfy). Never blocks or breaks the forwarding.
 const NAMES = {
-  f0J6oZS9JFyjyCk: 'Swagbucks iOS US', f0J8qprKBEDasih: 'Scopex Android', f0J824FAvxljDjE: 'TikTok iOS',
+  f0J6oZS9JFyjyCk: 'Swagbucks iOS US', f0J6oZRVNBvhbjY: 'Reco Social iOS US', f0J8qprKBEDasih: 'Scopex Android', f0J824FAvxljDjE: 'TikTok iOS',
   f0J6oZOsla5Q0Nq: 'Cleanfox Android US', f0J864UM7xpwEfZ: 'Cleanfox Android GB', f0J866VU13QgUrS: 'Cleanfox Android AT',
   f0J866ViVsL3bYg: 'Cleanfox Android IE', f0J863STMunKluF: 'Cleanfox Android FR',
   f0J6oZNN18Dw6r1: 'Cleanfox iOS US', f0J864UFZg8wLDs: 'Cleanfox iOS GB', f0J6oZ9bRAUIdyA: 'Cleanfox iOS DE',
