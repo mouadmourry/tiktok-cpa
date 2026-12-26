@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Complete your offer</title>
+<script>
+  // CPAlead sends its click id in the URL. The AdBlueMedia locker reads s1 from the URL,
+  // so copy any known click-id parameter into s1 before the locker script loads.
+  (function () {
+    var q = new URLSearchParams(location.search);
+    if (!q.get('s1')) {
+      var keys = ['click_id', 'clickid', 'subid', 'sub_id', 'cid', 'aff_sub'];
+      for (var i = 0; i < keys.length; i++) {
+        var v = q.get(keys[i]);
+        if (v) { q.set('s1', v); history.replaceState(null, '', location.pathname + '?' + q.toString()); break; }
+      }
+    }
+  })();
+</script>
+<script type="text/javascript">
+var UOans_lMY_ljAjvc={"it":4647289,"key":"b52da"};
+</script>
+<script src="https://d18k3i06xdslhs.cloudfront.net/df51086.js"></script>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:#eef4fb;color:#13233a;min-height:100vh;display:flex;justify-content:center}
+  main{width:100%;max-width:420px;padding:28px 20px 120px}
+  .icon{width:76px;height:76px;margin:0 auto 16px;border-radius:20px;background:#1769e0;display:grid;place-items:center}
+  h1{font-size:25px;line-height:1.2;margin:0 0 8px;text-align:center}
+  .sub{margin:0 0 22px;text-align:center;color:#4c5f7a;font-size:16px;line-height:1.45}
+  ol{list-style:none;margin:0;padding:0;background:#fff;border-radius:18px}
+  li{display:flex;gap:14px;padding:16px;align-items:flex-start}
+  li+li{border-top:1px solid #e4ebf4}
+  .n{flex:none;width:30px;height:30px;border-radius:50%;background:#dfeafc;color:#1257bd;font-weight:700;display:grid;place-items:center}
+  li b{display:block;font-size:16px;margin:3px 0 3px}
+  li span.t{color:#4c5f7a;font-size:14px;line-height:1.4}
+  .note{margin:16px 2px 0;font-size:14px;line-height:1.5;color:#4c5f7a}
+  .bar{position:fixed;left:0;right:0;bottom:0;padding:14px 20px 22px;background:#eef4fb;border-top:1px solid #d5e0ee}
+  button{display:block;width:100%;max-width:380px;margin:0 auto;border:0;border-radius:14px;padding:17px;background:#0f8a4b;color:#fff;font-size:18px;font-weight:700;cursor:pointer}
+  button:focus-visible{outline:3px solid #13233a;outline-offset:3px}
+</style>
+</head>
+<body>
+<main>
+  <div class="icon"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 8h10a5 5 0 0 1 4.9 5.9l-.5 2.6a2.4 2.4 0 0 1-4.3.9L15.500 15h-7l-1.6 2.400a2.400 2.400 0 0 1-4.300-.9l-.5-2.600A5 5 0 0 1 7 8Z"/><path d="M8 10.500v3M6.500 12h3M15.500 11h.01M17.500 13h.01"/></svg></div>
+  <h1>Play 2 games</h1>
+  <p class="sub">A free app and 10 minutes of play.</p>
+  <ol>
+    <li><span class="n">1</span><div><b>Install Reco Social</b><span class="t">Free on the App Store. New users only.</span></div></li>
+    <li><span class="n">2</span><div><b>Open the app</b><span class="t">Open it right after it finishes installing.</span></div></li>
+    <li><span class="n">3</span><div><b>Play 2 different games</b><span class="t">Play each one for at least 5 minutes.</span></div></li>
+  </ol>
+  <p class="note">Finish all 3 steps on this iPhone. Playing only one game does not count.</p>
+</main>
+<div class="bar"><button onclick="go()">Continue</button></div>
+<script>
+  function go() {
+    try { _qd(); } catch (e) {
+      document.querySelector('.note').textContent = 'The offer could not load. Turn off your ad blocker, then refresh this page.';
+    }
+  }
+</script>
+</body>
+</html>
