@@ -23,6 +23,7 @@ UA = {
 # Cleanfox iOS US and DE are left out: they rank below the top 10, so the feed never lists them.
 WATCH = [
     ("Swagbucks iOS US", "f0J6oZS9JFyjyCk", "ios", "US"),
+    ("Reco Social iOS US", "f0J6oZRVNBvhbjY", "ios", "US"),
     ("Cleanfox Android US", "f0J6oZOsla5Q0Nq", "android", "US"),
     ("Cleanfox Android GB", "f0J864UM7xpwEfZ", "android", "GB"),
     ("Cleanfox Android FR", "f0J863STMunKluF", "android", "FR"),
