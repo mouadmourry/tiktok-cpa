@@ -22,8 +22,9 @@ jobs:
         env:
           ADBLUE_API_KEY: ${{ secrets.ADBLUE_API_KEY }}
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          CPALEAD_TOKEN: ${{ secrets.CPALEAD_TOKEN }}
       - uses: actions/cache/save@v4
-        if: hashFiles('state/state.json') != ''
+        if: always() && hashFiles('state/state.json') != ''
         with:
           path: state
           key: offer-state-${{ github.run_id }}-${{ github.run_attempt }}
