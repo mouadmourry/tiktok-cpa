@@ -68,13 +68,13 @@ var fTXdk_uNd_LpCuBc={"it":4647952,"key":"bec45"};
   </div>
 </main>
 <div class="blocked" hidden role="alertdialog" aria-labelledby="bt">
-  <div><b id="bt">Your ad blocker is hiding the download</b><p>Turn it off for this page, then refresh.</p><button onclick="location.reload()">Refresh page</button></div>
+  <div><b id="bt">The download did not load</b><p>If you use an ad blocker, turn it off for this page. Then refresh.</p><button onclick="location.reload()">Refresh page</button></div>
 </div>
 <script>
-  function blocked() { document.querySelector('.blocked').hidden = false; }
+  function blocked() { var b = document.querySelector('.blocked'); document.body.appendChild(b); b.hidden = false; } // last in the page, so it sits above the grey layer
   function go() {
     try { _iH(); } catch (e) { return blocked(); }
-    // An ad blocker lets the grey layer appear but collapses the offer frame to nothing.
+    // Some browsers show the grey layer but give the offer frame no size.
     setTimeout(function () {
       var f = document.getElementById('xfOFFERS');
       if (!f || !f.getBoundingClientRect().width) blocked();
