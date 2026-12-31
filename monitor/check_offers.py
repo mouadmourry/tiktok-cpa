@@ -23,13 +23,13 @@ IPS = {"US": "8.8.8.8", "GB": "212.58.244.70", "FR": "80.67.169.12",
        "AT": "195.3.96.67", "IE": "134.226.1.1"}
 UA = {
     "ios": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1",
+    "desktop": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36",
     "android": "Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Mobile Safari/537.36",
 }
 # (label, offer id, device, country). The feed holds only the top 10 offers per device and country.
 # Cleanfox iOS US and DE are left out: they rank below the top 10, so the feed never lists them.
 WATCH = [
     ("Swagbucks iOS US", "f0J6oZS9JFyjyCk", "ios", "US"),
-    ("Reco Social iOS US", "f0J6oZRVNBvhbjY", "ios", "US"),
     ("Cleanfox Android US", "f0J6oZOsla5Q0Nq", "android", "US"),
     ("Cleanfox Android GB", "f0J864UM7xpwEfZ", "android", "GB"),
     ("Cleanfox Android FR", "f0J863STMunKluF", "android", "FR"),
@@ -43,15 +43,17 @@ WATCH = [
 # Campaigns this script may pause and start: id -> (label, the watched offers behind it).
 # Every offer of the campaign must be in WATCH, or an open one could be missed.
 # Cleanfox iOS (5547706) is left out for that reason: its US and DE offers are not in the feed.
+# 5547725 now runs Avast Desktop, whose offers are not watched, so it is left out too.
 AUTO = {
-    5547725: ("Reco Social iOS US", ["Reco Social iOS US"]),
     5547623: ("Cleanfox Android", ["Cleanfox Android US", "Cleanfox Android GB", "Cleanfox Android FR",
                                    "Cleanfox Android AT", "Cleanfox Android IE"]),
     5543018: ("Swagbucks iOS US", ["Swagbucks iOS US"]),
 }
 # Only printed in the log, to see whether the feed lists them.
 PROBE = [("TikTok iOS US", "f0J824FAvxljDjE", "ios", "US"),
-         ("Cleanfox iOS US", "f0J6oZNN18Dw6r1", "ios", "US")]
+         ("Cleanfox iOS US", "f0J6oZNN18Dw6r1", "ios", "US"),
+         ("Avast Desktop US", "f0J6oYeNdk64MCA", "desktop", "US"),
+         ("Avast Desktop GB", "f0J6oYeFcivesXY", "desktop", "GB")]
 CPALEAD = os.environ.get("CPALEAD_URL", "https://www.cpalead.com") + "/api/v1/advertiser/campaigns/"
 GRACE = 45 * 60
 SLACK = 3 * 60  # checks run every 15 minutes, give or take
@@ -247,7 +249,12 @@ def main():
 
     clock = time.time()
     for name, offer_id, device, country in PROBE:
-        print("probe", name, "listed" if offer_id in feeds[device, country] else "not listed")
+        try:
+            if (device, country) not in feeds:
+                feeds[device, country] = feed(device, country, key)
+            print("probe", name, "listed" if offer_id in feeds[device, country] else "not listed")
+        except Exception as err:  # only a log line, never a reason to stop
+            print("probe", name, "failed:", type(err).__name__)
     single = {names[0] for _, names in AUTO.values() if len(names) == 1} \
         if token and state.get("auto_ready") else set()
     lines = []
