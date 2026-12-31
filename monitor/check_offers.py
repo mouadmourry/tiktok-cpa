@@ -30,6 +30,7 @@ UA = {
 # Cleanfox iOS US and DE are left out: they rank below the top 10, so the feed never lists them.
 WATCH = [
     ("Swagbucks iOS US", "f0J6oZS9JFyjyCk", "ios", "US"),
+    ("Reco 1 Game iOS US", "f0J8il7NqdePywT", "ios", "US"),
     ("Cleanfox Android US", "f0J6oZOsla5Q0Nq", "android", "US"),
     ("Cleanfox Android GB", "f0J864UM7xpwEfZ", "android", "GB"),
     ("Cleanfox Android FR", "f0J863STMunKluF", "android", "FR"),
@@ -43,11 +44,11 @@ WATCH = [
 # Campaigns this script may pause and start: id -> (label, the watched offers behind it).
 # Every offer of the campaign must be in WATCH, or an open one could be missed.
 # Cleanfox iOS (5547706) is left out for that reason: its US and DE offers are not in the feed.
-# 5547725 now runs Avast Desktop, whose offers are not watched, so it is left out too.
 AUTO = {
     5547623: ("Cleanfox Android", ["Cleanfox Android US", "Cleanfox Android GB", "Cleanfox Android FR",
                                    "Cleanfox Android AT", "Cleanfox Android IE"]),
     5543018: ("Swagbucks iOS US", ["Swagbucks iOS US"]),
+    5547725: ("Reco Social iOS US", ["Reco 1 Game iOS US"]),
 }
 # Only printed in the log, to see whether the feed lists them.
 PROBE = [("TikTok iOS US", "f0J824FAvxljDjE", "ios", "US"),
