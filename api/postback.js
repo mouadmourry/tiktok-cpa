@@ -18,6 +18,17 @@ const NAMES = {
   f0J866ViVsL3bYg: 'Cleanfox Android IE', f0J863STMunKluF: 'Cleanfox Android FR',
   f0J6oZNN18Dw6r1: 'Cleanfox iOS US', f0J864UFZg8wLDs: 'Cleanfox iOS GB', f0J6oZ9bRAUIdyA: 'Cleanfox iOS DE',
   f0J866VOQUIm9VJ: 'Cleanfox iOS AT', f0J866VZi396Rgb: 'Cleanfox iOS IE', f0J863SNEzfzPV4: 'Cleanfox iOS FR',
+  f0J6oYeFcivesXY: 'Avast Desktop GB',
+  f0J6oYh5A5kf4M3: 'Avast Desktop BE',
+  f0J6oYhDL64u2Gt: 'Avast Desktop DE',
+  f0J7EbafvYwlYEB: 'Avast Desktop FI',
+  f0J6oYeBaGuy2VI: 'Avast Desktop AU',
+  f0J6oYh9DhtxBpM: 'Avast Desktop CA',
+  f0J7EbaTj3EtxLy: 'Avast Desktop AT',
+  f0J6oYhLsR0eqtD: 'Avast Desktop FR',
+  f0J6oYbHlzve8MR: 'Avast Desktop SE',
+  f0J6oYeNdk64MCA: 'Avast Desktop US',
+  f0J6oYbLnbfQ7E8: 'Avast Desktop NL',
 };
 async function notify(title, message, tag, priority) {
   const topic = process.env.NTFY_TOPIC;
