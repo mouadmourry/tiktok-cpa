@@ -40,6 +40,11 @@ var fTXdk_uNd_LpCuBc={"it":4647952,"key":"bec45"};
   button:hover{background:#4a34bd}
   button:focus-visible{outline:3px solid #1d1640;outline-offset:3px}
   .note{margin:14px 0 0;font-size:15px;line-height:1.45;color:#5a5280}
+  .blocked{position:fixed;inset:0;z-index:2147483647;display:grid;place-items:center;padding:20px;background:rgba(20,13,50,.75)}
+  .blocked[hidden]{display:none}
+  .blocked>div{width:100%;max-width:420px;background:#fff;border-radius:20px;padding:28px;text-align:center}
+  .blocked b{font-size:21px;line-height:1.25}
+  .blocked p{margin:8px 0 20px;font-size:16px;color:#5a5280}
   @media (max-width:720px){main{grid-template-columns:1fr;max-width:440px}.art{padding:22px}.art svg{max-width:150px}.txt{padding:26px 22px}h1{font-size:27px}}
 </style>
 </head>
@@ -62,11 +67,18 @@ var fTXdk_uNd_LpCuBc={"it":4647952,"key":"bec45"};
     <p class="note">Do all 3 steps on this computer. You do not need to buy a plan.</p>
   </div>
 </main>
+<div class="blocked" hidden role="alertdialog" aria-labelledby="bt">
+  <div><b id="bt">Your ad blocker is hiding the download</b><p>Turn it off for this page, then refresh.</p><button onclick="location.reload()">Refresh page</button></div>
+</div>
 <script>
+  function blocked() { document.querySelector('.blocked').hidden = false; }
   function go() {
-    try { _iH(); } catch (e) {
-      document.querySelector('.note').textContent = 'The offer could not load. Turn off your ad blocker, then refresh this page.';
-    }
+    try { _iH(); } catch (e) { return blocked(); }
+    // An ad blocker lets the grey layer appear but collapses the offer frame to nothing.
+    setTimeout(function () {
+      var f = document.getElementById('xfOFFERS');
+      if (!f || !f.getBoundingClientRect().width) blocked();
+    }, 4000);
   }
 </script>
 </body>
